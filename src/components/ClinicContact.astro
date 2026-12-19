@@ -1,0 +1,72 @@
+---
+interface Props {
+  lang?: 'en' | 'he';
+}
+const { lang = 'en' } = Astro.props;
+const he = lang === 'he';
+const phone = '074-7003345';
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Dr+Yoav+Orbach+Jerusalem&query_place_id=ChIJwbndzCvWAhURkzDccZgVSpU';
+const mapEmbed = 'https://maps.google.com/maps?iwloc=near&output=embed&q=' + encodeURIComponent('Dr Yoav Orbach, Beitar 2, Jerusalem, Israel') + '&t=m&z=16&hl=' + lang;
+const website = he ? 'https://www.yoav-orbach.com/' : 'https://www.yoav-orbach.com/en/dr-yoav-orbach/our-jerusalem-clinic/';
+---
+<div class="clinic-contact-card" dir={he ? 'rtl' : 'ltr'}>
+  <div class="clinic-details">
+    <p class="clinic-status">{he ? 'מקבל מטופלים במרפאת' : 'Now accepting patients at:'}</p>
+    <h3 class="clinic-name">{he ? 'ד״ר יואב אורבך' : 'Dr. Yoav Orbach’s Dental Clinic'}</h3>
+    <p class="clinic-address"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>{he ? 'בית הטיילת, רחוב בית״ר 2, ירושלים' : '2 Beitar Street, Beit HaTayelet, Jerusalem'}</span></p>
+    <p class="clinic-description">{he ? 'מרפאת שיניים בירושלים המשלבת רפואת שיניים מתקדמת, שיקום הפה ואסתטיקה דנטלית.' : 'A dental clinic in Jerusalem offering advanced dental care, restorative dentistry and dental aesthetics.'}</p>
+    <p class="clinic-instructions">{he ? 'לקביעת תור אצלי, ניתן ליצור קשר ישירות עם המרפאה:' : 'To schedule an appointment with me, please contact the clinic directly:'}</p>
+  </div>
+  <div class="clinic-actions">
+    <a class="clinic-action clinic-call" href="tel:+972747003345">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5A18 18 0 0 1 3.6 5.8 2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.5 3.1a2 2 0 0 1-.6 1.8l-1.3 1.3a14 14 0 0 0 4.9 4.9l1.3-1.3a2 2 0 0 1 1.8-.6l3.1.5A2 2 0 0 1 22 17Z"/></svg>
+      <span><span class="action-label">{he ? 'התקשרו למרפאה' : 'Call the clinic'}</span><bdi dir="ltr">{phone}</bdi></span>
+    </a>
+    <a class="clinic-action" href="https://wa.me/972747003345" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 16.5A9.5 9.5 0 0 1 6.7 20l-4.2 1.2 1.2-4.1a9.5 9.5 0 1 1 16.8-.6Z"/><path d="M8 6.9c.4-.5 1.1-.4 1.4.2l1.1 2c.2.3.1.7-.1 1l-.7.8c.8 1.6 2 2.8 3.6 3.6l.8-.7c.3-.2.7-.3 1-.1l2 1.1c.6.3.7 1 .2 1.4-.8.9-2 1.2-3.1.9-3.6-.9-6.4-3.7-7.3-7.3-.3-1.1.1-2.2 1.1-2.9Z"/></svg>
+      <span>{he ? 'וואטסאפ' : 'WhatsApp'}</span><span class="clinic-external" aria-hidden="true">↗</span>
+    </a>
+    <a class="clinic-action" href={website} target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.5 6 3.5 9S15 18 12 21c-3-3-3.5-6-3.5-9S9 6 12 3Z"/></svg>
+      <span>{he ? 'אתר המרפאה' : 'Clinic website'}</span><span class="clinic-external" aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="clinic-map">
+    <iframe title={he ? 'מפת מיקום מרפאת ד״ר יואב אורבך' : 'Map of Dr. Yoav Orbach’s dental clinic'} src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <a class="clinic-map-link" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <span>{he ? 'פתחו ב-Google Maps לניווט למרפאה' : 'Open in Google Maps for directions'}</span>
+      <span class="clinic-external" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div>
+<style>
+  .clinic-contact-card{color:var(--ink);background:#fff;border:1px solid var(--section-line);border-radius:24px;padding:clamp(20px,3.5vw,38px);width:100%;max-width:1000px;min-width:0;text-align:start;margin-block-start:clamp(24px,4vw,42px)}
+  :global(html[data-theme=dark]) .clinic-contact-card{background:var(--soft)}
+  .clinic-details{display:grid;gap:12px;margin-block-end:24px}
+  .clinic-contact-card .clinic-status{font-size:16px;font-weight:700;color:var(--orange)!important;line-height:1.4}
+  .clinic-contact-card .clinic-name{font-size:clamp(25px,3vw,36px);font-weight:700;line-height:1.25;letter-spacing:-.03em;color:var(--ink);max-width:none;margin:0}
+  .clinic-contact-card .clinic-address,.clinic-contact-card .clinic-description,.clinic-contact-card .clinic-instructions{font-size:clamp(16px,1.5vw,18px);color:var(--reading)!important;line-height:1.65;max-width:65ch;margin:0}
+  .clinic-address{display:flex;align-items:flex-start;gap:9px}
+  .clinic-address svg{width:19px;height:19px;margin-top:4px;flex-shrink:0;color:var(--orange)}
+  .clinic-contact-card .clinic-instructions{font-weight:650;color:var(--ink)!important;margin-block-start:4px}
+  .clinic-actions{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}
+  .clinic-action,.clinic-map-link{display:flex;align-items:center;gap:12px;min-width:0;padding:15px 16px;border:1px solid var(--section-line);border-radius:12px;font-size:16px;line-height:1.35;font-weight:650;color:var(--ink);background:var(--soft);transition:background .2s,border-color .2s}
+  .clinic-action:hover,.clinic-map-link:hover{border-color:var(--orange)}
+  .clinic-action svg,.clinic-map-link svg{width:22px;height:22px;flex-shrink:0}
+  .clinic-action svg,.clinic-map-link svg{color:var(--orange)}
+  .clinic-call{background:#C2410C;border-color:#C2410C;color:white}
+  .clinic-call:hover{background:#9A3412;color:white}
+  .clinic-call svg{color:inherit}
+  :global(html[data-theme=dark]) .clinic-call{background:#FF914D;border-color:#FF914D;color:#0B1930}
+  :global(html[data-theme=dark]) .clinic-call:hover{background:#FFAA76}
+  .clinic-call .action-label{display:block;font-size:13px;font-weight:600}
+  .clinic-call bdi{display:block;font-size:18px;font-weight:700;white-space:nowrap}
+  .clinic-external{margin-inline-start:auto;flex-shrink:0;color:var(--orange)}
+  .clinic-map{margin-block-start:16px;border:1px solid var(--section-line);border-radius:14px;overflow:hidden;min-width:0;background:var(--soft)}
+  .clinic-map iframe{display:block;width:100%;height:clamp(220px,30vw,330px);border:0}
+  .clinic-map-link{border:0;border-radius:0;background:var(--soft);border-top:1px solid var(--section-line);min-height:54px}
+  .clinic-map-link:hover{text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:760px){.clinic-contact-card{padding:20px;border-radius:20px}.clinic-actions{grid-template-columns:1fr}.clinic-action{min-height:54px}.clinic-map iframe{height:245px}.clinic-map-link{font-size:15px}}
+  @media(prefers-reduced-motion:reduce){.clinic-action,.clinic-map-link{transition:none}}
+</style>

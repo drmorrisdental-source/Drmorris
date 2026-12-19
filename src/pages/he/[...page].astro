@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import ClinicContact from '../../components/ClinicContact.astro';
 import { site } from '../../content/site';
 export function getStaticPaths() { return [{params:{page:undefined},props:{kind:'home'}},{params:{page:'about'},props:{kind:'about'}},{params:{page:'clinics'},props:{kind:'clinics'}}]; }
 const { kind } = Astro.props;
@@ -19,7 +20,7 @@ const quotes=['אכלתי את הארוחה הראשונה שלי עם התות�
 <section class="he-panel section-pad"><span class="eyebrow">הגישה שלי</span><h2><span class="soft-heading">רפואת שיניים</span><br/><span class="orange-heading">ששמה אותך במרכז.</span></h2><div class="he-cards">{principles.map((p,i)=><article><h3>{p[0]}</h3><p>{p[1]}</p></article>)}</div></section>
 <section class="he-testimonials section-pad"><span class="eyebrow">במילים של המטופלים</span><span class="he-quote-mark">״</span><div class="he-quote-slides" aria-live="polite">{quotes.map((q,i)=><blockquote class:list={['he-quote',{'is-active':i===0}]} hidden={i!==0}>{q}</blockquote>)}</div><div class="he-quote-controls"><button type="button" class="he-quote-prev" aria-label="המלצה קודמת">›</button><button type="button" class="he-quote-next" aria-label="המלצה הבאה">‹</button></div></section>
 <section class="section-pad he-faq"><span class="eyebrow">לפני הביקור</span><h2><span class="soft-heading">כמה שאלות טובות.</span></h2><div class="he-faq-list">{faqs.map(f=><details><summary><span>{f[0]}</span><span class="faq-icon" aria-hidden="true">+</span></summary><p>{f[1]}</p></details>)}</div></section>
-<section class="he-contact section-pad"><span class="eyebrow">בואו נתחיל בשיחה</span><h2>הפרק הבא שלך מתחיל<br/><span class="orange-heading">בחיוך.</span></h2><p class="clinic-availability">מקבל מטופלים במרפאות נבחרות.<br/><a href="/he/clinics/">פרטי המרפאות וקביעת התורים — בקרוב.</a></p><a class="button" href="/he/clinics/">מרפאות וקביעת תורים ←</a></section>
+<section class="he-contact section-pad"><span class="eyebrow">בואו נתחיל בשיחה</span><h2>הפרק הבא שלך מתחיל<br/><span class="orange-heading">בחיוך.</span></h2><ClinicContact lang="he" /></section>
 </>}
 {kind === 'about' && <>
 <section class="he-about-hero section-pad"><div><span class="eyebrow">קצת עליי</span><h1><span class="soft-heading">נעים להכיר,<br/>אני ד״ר איתן</span><br/><span class="orange-heading">מוריס.</span></h1><p class="page-lead">קודם כל בן אדם. אחר כך רופא שיניים</p><p>למדתי רפואת שיניים באוניברסיטה העברית בירושלים, שבה אני גם מלמד כיום במשרה חלקית. אני מאמין שטיפול טוב מתחיל בקשר אנושי אמיתי, בהקשבה ובהסברים ברורים.</p></div><img src="/images/dr-eitan-morris.png" alt="ד״ר איתן מוריס" width="1312" height="1199"/></section>
@@ -28,9 +29,9 @@ const quotes=['אכלתי את הארוחה הראשונה שלי עם התות�
 <section class="he-contact section-pad" id="get-in-touch"><span class="eyebrow">בואו נתחיל בשיחה</span><h2>הפרק הבא שלך מתחיל<br/><span class="orange-heading">בחיוך.</span></h2><a class="button" href={`mailto:${site.contact.email}`}>יצירת קשר ←</a></section>
 </>}
 {kind === 'clinics' && <>
-<section class="he-clinics-hero he-panel section-pad"><span class="eyebrow">מרפאות וקביעת תורים</span><h1><span class="soft-heading">הטיפול הנכון.<br/>במקום </span><span class="orange-heading">שקרוב אליך.</span></h1><span class="coming-soon-label">בקרוב</span><p class="page-lead">כתובות המרפאות, מפות והמידע על קביעת תורים יופיעו כאן בקרוב.</p></section>
+<section class="he-clinics-hero he-panel section-pad"><span class="eyebrow">מרפאות וקביעת תורים</span><h1><span class="soft-heading">הטיפול הנכון.<br/>במקום </span><span class="orange-heading">שקרוב אליך.</span></h1><ClinicContact lang="he" /></section>
 <section class="section-pad"><span class="eyebrow">למה לצפות</span><h2><span class="soft-heading">ביקור שמתחיל</span><br/><span class="orange-heading">בך.</span></h2><p class="page-lead">בין אם מדובר בבדיקה שגרתית ובין אם יש נושא מסוים שמטריד אותך, הצעד הראשון הוא להבין את הצרכים שלך וליצור תחושת נוחות.</p><div class="he-cards he-two-cards"><article><h3>שיחה אישית.</h3><p>נשמע מה חשוב לך, מה מטריד אותך ואילו שאלות יש לך.</p></article><article><h3>המשך הדרך, בצורה ברורה.</h3><p>נכיר את אפשרויות הטיפול ונבין יחד מה צפוי בהמשך.</p></article></div></section>
-<section class="he-panel section-pad"><span class="eyebrow">מידע על קביעת תורים</span><h2><span class="soft-heading">כל מה שצריך לדעת.</span><br/><span class="orange-heading">במקום אחד.</span></h2><p class="page-lead">כתובות המרפאות, שעות הפעילות והמידע על קביעת תורים יופיעו כאן בקרוב.</p><div class="he-placeholder">פרטי המרפאות יפורסמו בקרוב</div></section>
+
 <section class="he-contact section-pad"><span class="eyebrow">יצירת קשר</span><h2>יש לך שאלה?<br/><span class="orange-heading">בואו נדבר.</span></h2><p>אשמח לשמוע ממך.</p><a class="button" href="/he/about/#get-in-touch">יצירת קשר ←</a></section>
 </>}
 </main><Footer/>
